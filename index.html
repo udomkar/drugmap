@@ -118,7 +118,7 @@ Diazepam 5 mg,วัตถุออกฤทธิ์,N1,3,2,ต้องมี�
 Paracetamol 500 mg,ยาเม็ด,P2,1,1,
 0.9% NaCl 1000 mL (ลัง),สารน้ำ,IP1,1,1,`;
 /* ===== ตั้งค่า: วางลิงก์ CSV ของ Google Sheet ที่เผยแพร่แล้วระหว่างเครื่องหมายคำพูด ===== */
-const SHEET_CSV_URL="";
+const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTRJtePT0ODNGicNmBfyHQBuc60MbWS2mhYkBQNamIVS8JcBh2hZ1gSei8Kl4DXRrlF_lizoLewRNGA/pubhtml?gid=998865841&single=true";
 const $=id=>document.getElementById(id);
 function csvRows(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){r.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=c}if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
 const sheetText=t=>csvRows(t).slice(1).map(r=>r.map(v=>v.replace(/[\t\r\n]+/g," ").trim()).join("\t")).join("\n");
