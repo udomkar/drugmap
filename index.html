@@ -132,7 +132,7 @@ const detailText=o=>[...new Set(o.cells.map(c=>c[0]))].sort().map(s=>`ชั้�
 function where(o){const v=cabs[o.cab];return v.pallet?`พาเลท ${o.cab}`:v.flat?`ตู้แช่ ${o.cab}`:`${o.cab} · ${detailText(o)}`}
 const cur=()=>({...drugs[sel],...drugs[sel].locs[li]});
 const also=k=>drugs[sel].locs.some(o=>o.cab===k);
-function openCab(k){let j=drugs[sel].locs.findIndex(o=>o.cab===k),i=sel;if(j<0){i=drugs.findIndex(d=>d.locs.some(o=>o.cab===k));if(i<0)return;j=drugs[i].locs.findIndex(o=>o.cab===k)}follow=true;pick(i,j)}
+function openCab(k){let j=drugs[sel].locs.findindex(o=>o.cab===k),i=sel;if(j<0){i=drugs.findindex(d=>d.locs.some(o=>o.cab===k));if(i<0)return;j=drugs[i].locs.findindex(o=>o.cab===k)}follow=true;pick(i,j)}
 let follow=false,drugs=parse(sample).out,sel=0,li=0,raf=0;
 try{const v=localStorage.getItem("drugs6");if(v){const p=parse(v).out;if(p.length){drugs=p;$("csv").value=v}}}catch(e){}
 const NS="http://www.w3.org/2000/svg";
